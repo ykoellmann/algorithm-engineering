@@ -9,7 +9,7 @@ template <class T>
 using aligned_vector = std::vector<T, alligned_allocator<T, 64>>;
 
 // sum all values in arr to *dest
-void sum_all(const int *arr, int *dest, int n) {
+__attribute__((noinline)) void sum_all(const int *arr, int *dest, int n) {
   *dest = 0.0;
   for (int i = 0; i < n; i++) {
     *dest = *dest + arr[i]; // arr and dest may point to same value
@@ -17,7 +17,7 @@ void sum_all(const int *arr, int *dest, int n) {
 }
 
 // restricted pointers signal a non-overlapping memory location
-void sum_all_not_aliased(const int *__restrict__ arr,
+__attribute__((noinline)) void sum_all_not_aliased(const int *__restrict__ arr,
                                int *__restrict__ dest, int n) {
   *dest = 0.0; // we could also create a temporary variable "tmp_dest"
   for (int i = 0; i < n; i++) {
@@ -27,7 +27,7 @@ void sum_all_not_aliased(const int *__restrict__ arr,
 }
 
 // sum all values in arr to *dest, use local variable
-void sum_all_not_aliased2(const int *arr, int *dest, int n) {
+__attribute__((noinline)) void sum_all_not_aliased2(const int *arr, int *dest, int n) {
   int tmp_dest = 0.0; // local variable for summation
   // #pragma omp simd aligned(arr: 64) // may speed up further
   for (int i = 0; i < n; i++) {

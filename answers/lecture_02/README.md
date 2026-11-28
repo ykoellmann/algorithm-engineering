@@ -17,12 +17,12 @@ A better algorithm saves work on any hardware, but it is hard to predict when so
 The idea of hardware architecture is the opposite of the last decades. Instead of spending more transistors to make one core faster, we can use simpler cores and put more of them on the chip, or build hardware like GPUs for just one kind of task. This only works if the program can make use of that parallelism, which connects the hardware back to the software and the algorithms.
 Because of this, the gains are uneven: only one program or problem gets faster at a time, and once code is well optimized, there is less left to gain.
 
-## Task 4: Numerical Integration with `#pragma omp for`
+## Task 4: Numerical Integration with #pragma omp for
 
 Code: [`task4/pi_omp_for.cpp`](task4/pi_omp_for.cpp) (original: [`task4/pi_numerical_integration.cpp`](task4/pi_numerical_integration.cpp))
 
-- `#pragma omp parallel` starts the team of threads, `#pragma omp for` splits the loop iterations between them. No manual splitting with `thread_id` and `num_threads` is needed anymore.
-- `reduction(+ : sum)` gives every thread a local `sum` and adds them up at the end, so there is no race condition on `sum`.
+- #pragma omp parallel starts the team of threads, #pragma omp for splits the loop iterations between them. No manual splitting with thread_id and num_threads is needed anymore.
+- reduction(+ : sum) gives every thread a local sum and adds them up at the end, so there is no race condition on sum.
 
 Results for n = 100,000,000:
 

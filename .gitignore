@@ -9,3 +9,4 @@ cmake-build-*/
 *.log
 *.synctex.gz
 *.svg
+paper/cache_optimization.pdf
